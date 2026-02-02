@@ -11,8 +11,6 @@
 
   html {
     scroll-behavior: smooth;
-    overflow: hidden;
-    height: 100%;
   }
 
   body {
@@ -20,8 +18,7 @@
     background-image:
       radial-gradient(ellipse at top, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
       radial-gradient(ellipse at bottom, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
-    height: 100%;
-    overflow: hidden;
+    min-height: 100vh;
   }
 
   ::-webkit-scrollbar {

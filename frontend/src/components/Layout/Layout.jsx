@@ -7,7 +7,7 @@ export default function Layout() {
     const isChatPage = location.pathname === '/chat';
 
     return (
-        <div className="h-screen bg-dark-950 flex flex-col" style={{ overflow: 'hidden' }}>
+        <div className={`min-h-screen bg-dark-950 flex flex-col ${isChatPage ? 'h-screen overflow-hidden' : ''}`}>
             <Toaster
                 position="top-right"
                 toastOptions={{
@@ -28,17 +28,8 @@ export default function Layout() {
             <Navbar />
 
             {/* Main content */}
-            <main
-                className="flex-1 pt-16"
-                style={{
-                    overflow: isChatPage ? 'hidden' : 'auto',
-                    height: 'calc(100vh - 0px)'
-                }}
-            >
-                <div
-                    className={`h-full px-4 lg:px-8 ${isChatPage ? '' : 'max-w-7xl mx-auto py-4 overflow-y-auto'}`}
-                    style={{ height: '100%' }}
-                >
+            <main className={`flex-1 pt-16 ${isChatPage ? 'overflow-hidden' : 'pb-8'}`}>
+                <div className={`h-full px-4 lg:px-8 ${isChatPage ? '' : 'max-w-7xl mx-auto py-4'}`}>
                     <Outlet />
                 </div>
             </main>
